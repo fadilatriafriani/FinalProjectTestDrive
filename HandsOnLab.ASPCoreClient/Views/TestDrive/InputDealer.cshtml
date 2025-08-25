@@ -1,0 +1,107 @@
+﻿@{
+    ViewData["Title"] = "Input your Dealer ID";
+}
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap" rel="stylesheet">
+
+<div class="dealer-id-wrapper">
+    <div class="dealer-id-card">
+        <h2 class="page-title">Input Your Dealer ID</h2>
+        <p class="subtitle">Please enter a valid dealer ID to view test drive data.</p>
+
+        <form asp-action="Index" method="get">
+            <div class="form-group">
+                <label for="dealerId">Dealer ID</label>
+                <input type="number" name="dealerId" class="form-control" min="1" max="5" required placeholder="Your Dealer ID"
+                       oninvalid="this.setCustomValidity('Dealer ID not valid')"
+                       oninput="this.setCustomValidity('')" />
+            </div>
+            <button type="submit" class="btn-submit">View Test Drive</button>
+        </form>
+    </div>
+</div>
+
+<style>
+    body {
+        background: linear-gradient(120deg, #d0e7ff, #f7faff);
+        font-family: 'Poppins', sans-serif;
+        margin: 0;
+        padding: 0;
+        height: 100vh;
+    }
+
+    .dealer-id-wrapper {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100%;
+        padding: 20px;
+    }
+
+    .dealer-id-card {
+        background-color: #ffffff;
+        padding: 40px 35px;
+        border-radius: 16px;
+        box-shadow: 0 12px 25px rgba(0, 91, 187, 0.15);
+        width: 100%;
+        max-width: 400px;
+        text-align: center;
+    }
+
+    .page-title {
+        font-size: 26px;
+        color: #1a2a6c;
+        font-weight: 600;
+        margin-bottom: 10px;
+    }
+
+    .subtitle {
+        font-size: 14px;
+        color: #6c757d;
+        margin-bottom: 30px;
+    }
+
+    .form-group {
+        text-align: left;
+        margin-bottom: 25px;
+    }
+
+    label {
+        font-weight: 600;
+        display: block;
+        margin-bottom: 8px;
+        color: #333;
+    }
+
+    .form-control {
+        width: 100%;
+        padding: 12px 14px;
+        font-size: 16px;
+        border: 2px solid #cce0ff;
+        border-radius: 10px;
+        transition: border-color 0.3s ease, box-shadow 0.3s ease;
+    }
+
+        .form-control:focus {
+            border-color: #007bff;
+            box-shadow: 0 0 8px rgba(0, 123, 255, 0.25);
+            outline: none;
+        }
+
+    .btn-submit {
+        background-color: #1a73e8;
+        color: #fff;
+        padding: 12px 20px;
+        font-size: 16px;
+        border: none;
+        border-radius: 10px;
+        cursor: pointer;
+        font-weight: 600;
+        width: 100%;
+        transition: background-color 0.3s ease;
+    }
+
+        .btn-submit:hover {
+            background-color: #1663c7;
+        }
+</style>

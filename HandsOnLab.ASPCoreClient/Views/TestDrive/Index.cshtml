@@ -1,0 +1,340 @@
+﻿@model IEnumerable<HandsOnLab.ASPCoreClient.Models.TestDrive>
+
+@{
+    ViewData["Title"] = "Test Drive Request";
+}
+
+<h2 class="page-title">@ViewData["Title"]</h2>
+
+<style>
+    /* Import Google Font Poppins */
+    @@import url('https://fonts.googleapis.com/css2?family=Poppins:wght@400;600&display=swap');
+
+    body {
+        background-color: #e6f0fc;
+        font-family: 'Poppins', 'Segoe UI', sans-serif;
+        margin: 0;
+        padding: 0;
+        color: #333;
+    }
+
+    .page-title {
+        text-align: center;
+        color: #1a2a6c;
+        margin-top: 40px;
+        font-size: 36px;
+        font-weight: 600;
+        letter-spacing: 1px;
+    }
+
+    .container {
+        max-width: 100%;
+        width: 95%;
+        margin: 30px auto 60px auto;
+        padding: 30px 40px;
+        background-color: #fff;
+        border-radius: 16px;
+        box-shadow: 0 10px 25px rgba(0, 51, 102, 0.12);
+        overflow-x: auto;
+        border: 1px solid #c7d9ff;
+    }
+
+        .container:hover {
+            box-shadow: 0 15px 35px rgba(0, 51, 102, 0.2);
+        }
+
+    .search-box {
+        margin-bottom: 25px;
+        text-align: right;
+    }
+
+        .search-box input {
+            padding: 12px 18px;
+            width: 320px;
+            max-width: 100%;
+            border-radius: 12px;
+            border: 2px solid #a3cfff;
+            font-size: 16px;
+            outline-color: #0056b3;
+            transition: border-color 0.3s ease, box-shadow 0.3s ease;
+            box-shadow: none;
+            font-weight: 400;
+        }
+
+            .search-box input:focus {
+                border-color: #007bff;
+                box-shadow: 0 0 8px rgba(0, 123, 255, 0.5);
+            }
+
+    table {
+        width: 100%;
+        border-collapse: separate;
+        border-spacing: 0 10px;
+    }
+
+    th {
+        background: linear-gradient(90deg, #4a90e2, #357ABD);
+        color: white;
+        font-weight: 600;
+        padding: 16px 18px;
+        text-align: left;
+        position: sticky;
+        top: 0;
+        z-index: 2;
+        border-radius: 12px 12px 0 0;
+        user-select: none;
+    }
+
+        /* Khusus kolom status */
+        th.status-col {
+            width: 120px; /* Lebar kolom status lebih kecil */
+            text-align: center;
+        }
+
+    td {
+        background-color: #f9fbff;
+        padding: 14px 18px;
+        border-bottom: none;
+        border-radius: 8px;
+        transition: background-color 0.3s ease;
+        vertical-align: middle;
+    }
+
+        td.status-col {
+            width: 120px;
+            text-align: center;
+            vertical-align: middle;
+        }
+
+            /* Styling dropdown status */
+            td.status-col select {
+                min-width: 100px;
+                padding: 6px 8px;
+                border: none;
+                border-radius: 6px;
+                color: white;
+                font-weight: 600;
+                cursor: pointer;
+                transition: background-color 0.3s ease;
+            }
+
+                /* Warna status */
+                td.status-col select option[value="Pending"] {
+                    background-color: #007bff;
+                    color: white;
+                }
+
+                td.status-col select option[value="Progress"] {
+                    background-color: #f7941d;
+                    color: white;
+                }
+
+                td.status-col select option[value="Completed"] {
+                    background-color: #28a745;
+                    color: white;
+                }
+
+                td.status-col select option[value="Cancelled"] {
+                    background-color: #dc3545;
+                    color: white;
+                }
+
+                /* Set background warna pada select sesuai pilihan */
+                td.status-col select[value="Pending"] {
+                    background-color: #007bff;
+                }
+
+                td.status-col select[value="Progress"] {
+                    background-color: #f7941d;
+                }
+
+                td.status-col select[value="Completed"] {
+                    background-color: #28a745;
+                }
+
+                td.status-col select[value="Cancelled"] {
+                    background-color: #dc3545;
+                }
+
+   
+
+    tbody tr {
+        box-shadow: 0 2px 8px rgba(0, 51, 102, 0.08);
+        transition: transform 0.25s ease, box-shadow 0.25s ease;
+        cursor: default;
+    }
+
+        tbody tr:hover {
+            background-color: #e7f0ff;
+            transform: translateY(-3px);
+            box-shadow: 0 8px 20px rgba(0, 51, 102, 0.15);
+        }
+
+    .no-results {
+        text-align: center;
+        color: #999;
+        padding: 25px 0;
+        font-style: italic;
+        font-size: 16px;
+        display: none;
+    }
+
+    /* Responsive */
+    @@media screen and (max-width: 768px) {
+        .search-box input {
+            width: 100%;
+            margin-bottom: 20px;
+            text-align: center;
+            font-size: 16px;
+        }
+
+        table {
+            font-size: 14px;
+            min-width: unset;
+        }
+
+        .btn-back {
+            display: inline-block;
+            margin: 20px auto;
+            padding: 10px 28px;
+            background-color: #003366;
+            color: white;
+            font-weight: 600;
+            border-radius: 50px;
+            text-decoration: none;
+            transition: background-color 0.3s ease;
+        }
+
+            .btn-back:hover {
+                background-color: #001f4d;
+                color: white;
+            }
+    }
+</style>
+
+<div class="text-center">
+    <a href="https://localhost:7014/TestDrive/InputDealer" class="btn-back">
+        &larr; Back to Input Dealer
+    </a>
+</div>
+
+<div class="container">
+    <div class="search-box">
+        <input type="text" id="searchInput" placeholder="Search dealer, car, atau visitor..." />
+    </div>
+
+    <table id="testDriveTable">
+        <thead>
+            <tr>
+                <th>ID</th>
+                <th>Dealer</th>
+                <th>Car</th>
+                <th>Visitor</th>
+                <th>Date Test Drive</th>
+                <th class="status-col">Status</th>
+                <th>Action</th> 
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in Model)
+            {
+                <tr>
+                    <td>@item.TestDriveId</td>
+                    <td>@item.DealerName</td>
+                    <td>@item.CarModelName</td>
+                    <td>@item.VisitorName</td>
+                    <td>@item.DateTestDrive.ToString("dd/MM/yyyy")</td>
+                    <td class="status-col">
+                        <select onchange="updateStatus(@item.TestDriveId, this.value)" class="status-select">
+                            <option value="Pending" selected="@(item.Status == "Pending" ? "selected" : null)">Pending</option>
+                            <option value="Progress" selected="@(item.Status == "Progress" ? "selected" : null)">Progress</option>
+                            <option value="Completed" selected="@(item.Status == "Completed" ? "selected" : null)">Completed</option>
+                            <option value="Cancelled" selected="@(item.Status == "Cancelled" ? "selected" : null)">Cancelled</option>
+                        </select>
+                    </td>
+                    <td>
+                        <a href="@Url.Action("Detail", "TestDrive", new { id = item.TestDriveId })" class="btn btn-sm btn-outline-primary">Detail</a>
+                    </td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <div id="noResults" class="no-results">
+        Data tidak ditemukan.
+    </div>
+</div>
+
+@section Scripts {
+    <script>
+        // Filter search input
+        document.getElementById("searchInput").addEventListener("keyup", function () {
+            const searchTerm = this.value.toLowerCase();
+            const rows = document.querySelectorAll("#testDriveTable tbody tr");
+            let anyVisible = false;
+
+            rows.forEach(row => {
+                const text = row.innerText.toLowerCase();
+                if (text.includes(searchTerm)) {
+                    row.style.display = "";
+                    anyVisible = true;
+                } else {
+                    row.style.display = "none";
+                }
+            });
+
+            document.getElementById("noResults").style.display = anyVisible ? "none" : "block";
+        });
+
+        // Fungsi untuk update warna background select sesuai status
+        function updateSelectColor(select) {
+            const value = select.value;
+            switch(value) {
+                case "Pending":
+                    select.style.backgroundColor = "#007bff";
+                    break;
+                case "Progress":
+                    select.style.backgroundColor = "#f7941d";
+                    break;
+                case "Completed":
+                    select.style.backgroundColor = "#28a745";
+                    break;
+                case "Cancelled":
+                    select.style.backgroundColor = "#dc3545";
+                    break;
+                default:
+                    select.style.backgroundColor = "transparent";
+            }
+        }
+
+        // Set warna saat halaman load
+        document.querySelectorAll(".status-select").forEach(select => {
+            updateSelectColor(select);
+            select.addEventListener("change", function() {
+                updateSelectColor(this);
+            });
+        });
+
+        // AJAX update status
+        async function updateStatus(testDriveId, newStatus) {
+            try {
+                const response = await fetch(`/TestDrive/UpdateStatus/${testDriveId}`, {
+                    method: 'PUT',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(newStatus)
+                });
+
+                if (response.ok) {
+                    alert(`Status test drive ID ${testDriveId} berhasil diperbarui menjadi '${newStatus}'.`);
+                } else {
+                    const errorText = await response.text();
+                    alert(`Gagal update status: ${errorText}`);
+                }
+            } catch (error) {
+                alert(`Error: ${error.message}`);
+            }
+        }
+    </script>
+}
